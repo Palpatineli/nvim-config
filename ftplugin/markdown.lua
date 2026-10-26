@@ -6,7 +6,7 @@ vim.api.nvim_buf_set_keymap(0, "n", "<F5>", ":ComposerStart<CR>", {noremap = tru
 vim.api.nvim_buf_set_keymap(0, "n", "<F6>", ":!cat % | pulldown-cmark -TSFLP > %<.html<cr>", {noremap = true})
 
 -- bold, italic and super/sub-script
-vim.api.nvim_buf_set_keymap(0, "v", "<c-b>", "<Esc>`>a**<Esc>`<i**<Esc>", {noremap = true})
+vim.api.nvim_buf_set_keymap(0, "v", "<c-b>", "<Esc>`>a*<Esc>`<i*<Esc>", {noremap = true})
 vim.api.nvim_buf_set_keymap(0, "v", "<c-i>", "<Esc>`>a_<Esc>`<i_<Esc>", {noremap = true})
 vim.api.nvim_buf_set_keymap(0, "v", "<c-a-u>", "<Esc>`>a^<Esc>`<i^<Esc>", {noremap = true})
 vim.api.nvim_buf_set_keymap(0, "v", "<c-u>", "<Esc>`>a~<Esc>`<i~<Esc>", {noremap = true})

@@ -1,7 +1,8 @@
 return {
     {'folke/flash.nvim', event='VeryLazy', keys={
-        {'s', mode={'n', 'x', 'o'}, function() require'flash'.jump() end, desc='flash'}
-    }, config=true},
+        { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
+        { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
+    }},
     {'folke/snacks.nvim', priority=1000, lazy=false, config=true,
         ---@type snacks.Config
         opts = {
