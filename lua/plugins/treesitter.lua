@@ -1,24 +1,28 @@
-return {{
-    'nvim-treesitter/nvim-treesitter', dependencies={'LiadOz/nvim-dap-repl-highlights'},
-    build = ":TSUpdate", event = { "BufReadPost", "BufNewFile" },
-    opts = {
-        ensure_installed = {"bash", "dockerfile", "html", "javascript", "json", "lua",
-            "markdown", "python", "toml", "yaml"},
-        fold = { enable = true },
-        indent = { enable = true, },
-        highlight = {
-            enable = true,
-            additional_vim_regex_highlighting = { 'markdown' },
-        },
-        autopairs = { enable = true },
-        incremental_selection = {
-            enable = true,
-            keymaps = {
-                init_selection = ";tn",
-                node_incremental = ";tk",
-                node_decremental = ";tj",
-                scope_incremental = ";tl"
-            },
-        },
-    }
-}}
+return {
+    'nvim-treesitter/nvim-treesitter',
+    lazy = false,
+    build = ':TSUpdate',
+    config = function()
+        local ts = require('nvim-treesitter')
+        vim.api.nvim_create_user_command('InstallParsers', function()
+            ts.install(require('config.parsers'))
+        end, {})
+        vim.api.nvim_create_autocmd('FileType', {
+            callback = function(ev)
+                local lang = vim.treesitter.language.get_lang(ev.match)
+                if not lang or not vim.treesitter.language.add(lang) then
+                    return
+                end
+                vim.treesitter.start(ev.buf, lang)
+                if vim.treesitter.query.get(lang, 'folds') then
+                    vim.wo.foldmethod = 'expr'
+                    vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+                    vim.wo.foldlevel = 99
+                end
+                if vim.treesitter.query.get(lang, 'indents') then
+                    vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
+            end,
+        })
+    end,
+}

@@ -1,7 +1,9 @@
 vim.g.mapleader = ';'
 vim.g.maplocalleader = ';'
-require'config.speedup'
-require'config.options'
-require'core.lazy'
-require'core.lsp'
-require'config.keymaps'
+
+require('config.options')
+require('config.clipboard')
+require('config.filetypes')
+require('config.lazy')
+require('config.lsp')
+require('config.keymaps')

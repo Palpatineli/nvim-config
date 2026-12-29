@@ -1,0 +1,5 @@
+local map = require('util.ftmap')
+map('v', '<c-b>', '<Esc>`>a</b><Esc>`<i<b><Esc>')
+map('v', '<c-i>', '<Esc>`>a</i><Esc>`<i<i><Esc>')
+map('v', '<c-A-u>', '<Esc>`>a</sup><Esc>`<i<sup><Esc>')
+map('v', '<c-u>', '<Esc>`>a</sub><Esc>`<i<sub><Esc>')

@@ -1,15 +1,9 @@
 -- general
-vim.opt.hidden = true
----- set working directory to file directory
-vim.opt.autochdir = true
 vim.opt.number = true
 vim.opt.relativenumber = true
-vim.opt.backup = false
 vim.opt.swapfile = false
 -- highlight fold
-vim.opt.foldtext = ""
-vim.opt.foldmethod = 'expr'
-vim.opt.foldexpr = 'nvim_treesitter#foldexpr()'
+vim.opt.foldtext = ''
 -- ui
 vim.opt.cmdheight = 0
 vim.opt.conceallevel = 1
@@ -33,30 +27,12 @@ vim.opt.inccommand = 'nosplit'
 vim.opt.clipboard = 'unnamedplus'
 vim.opt.updatetime = 500
 -- newline
-vim.opt.fileformats = {'unix', 'dos'}
-vim.opt.fixendofline = true
+vim.opt.fileformats = { 'unix', 'dos' }
 
-if vim.fn.has('wsl') == 1 then
-    vim.g.clipboard = {
-        name = 'win32yank',
-        copy = {
-            ["+"] = 'clip.exe',
-            ["*"] = 'clip.exe',
-        },
-        paste = {
-            ["+"] = 'pwsh.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
-            ["*"] = 'pwsh.exe -NoLogo -NoProfile -c [Console]::Out.Write($(Get-Clipboard -Raw).tostring().replace("`r", ""))',
-        },
-        cache_enabled = 0,
-    }
-end
-
--- filetypes
-vim.api.nvim_create_autocmd({'BufNewFile', 'BufEnter'}, {pattern={"*.md", "*.txt"}, callback=function() vim.bo.filetype = 'markdown' end})
-vim.api.nvim_create_autocmd({'BufNewFile', 'BufEnter'}, {pattern={"*.typ"}, callback=function() vim.bo.filetype = 'typst' end})
-
-vim.diagnostic.config{
+vim.diagnostic.config({
     virtual_text = true,
     float = true,
-    virtual_lines = false
-}
+    virtual_lines = false,
+})
+vim.opt.colorcolumn = '120'
+vim.g.editorconfig = false
