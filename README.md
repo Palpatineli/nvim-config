@@ -42,14 +42,18 @@ and can miss multiline declarations.
 
 ## Codex
 
-Open a vertical Codex split with `;cc`. For an existing Neovim terminal,
+Use `;cc` to pick a session for the current repository or `;cL` to resume the last one.
+With a live session, both keys hide or show the same split. For an existing Neovim terminal,
 press Ctrl-\\ then Ctrl-n in that terminal and use `;ca` to associate it.
-This checks for a Codex process in the terminal job tree. There is one target
+If PowerShell hides the Codex process, choose **Attach** only while Codex is running.
+Manual attachment requires a visible split. Use `;cx` before exiting Codex since
+Neovim cannot detect when the shell takes over. There is one target
 per Neovim instance. Return to the editor with Ctrl-h or Ctrl-l.
 
 | Keys | Action |
 | --- | --- |
-| `;cc` | Launch, hide or show the split |
+| `;cc` / `;cL` | Pick a session / resume the last session, or toggle an existing split |
+| `;ca` / `;cx` | Attach / detach the terminal without closing it |
 | `;cn` | Create an unsaved Markdown scratch buffer |
 | `;cb` | Paste the entire buffer, including unsaved edits |
 | `;cs` in Visual mode | Paste the selection |

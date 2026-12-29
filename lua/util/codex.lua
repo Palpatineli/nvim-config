@@ -4,10 +4,11 @@ local target
 -- A manually selected shell can outlive the Codex process running inside it.
 local function codex_process(pid, depth)
     local proc = vim.api.nvim_get_proc(pid)
-    if not proc then
+    if type(proc) ~= 'table' or not proc.name then
         return
     end
-    if proc.name == 'codex' or proc.name:match('^codex%-') then
+    local name = vim.fs.basename((proc.name:gsub('\\', '/'))):lower():gsub('%.exe$', '')
+    if name == 'codex' or name:match('^codex%-') then
         return pid
     end
     if depth > 0 then
@@ -20,49 +21,78 @@ local function codex_process(pid, depth)
     end
 end
 
+local function detect(pid, depth)
+    local ok, found = pcall(codex_process, pid, depth)
+    if ok then
+        return found
+    end
+end
+
 local function valid()
     return target
         and vim.api.nvim_buf_is_valid(target.buf)
         and vim.bo[target.buf].channel == target.job
         and vim.fn.jobwait({ target.job }, 0)[1] == -1
-        and (not target.pid or codex_process(target.pid, 0))
+        and (not target.pid or detect(target.pid, 0))
 end
 
 function M.attach()
     if vim.bo.buftype ~= 'terminal' then
         return vim.notify('Select the Codex terminal first', vim.log.levels.WARN)
     end
-    local pid = codex_process(vim.fn.jobpid(vim.bo.channel), 3)
-    if not pid then
-        return vim.notify('No running Codex process in this terminal', vim.log.levels.WARN)
+    local job = vim.bo.channel
+    if job == 0 or vim.fn.jobwait({ job }, 0)[1] ~= -1 then
+        return vim.notify('This terminal has exited', vim.log.levels.WARN)
     end
-    target = { buf = vim.api.nvim_get_current_buf(), job = vim.bo.channel, pid = pid }
+    -- Windows child processes may be invisible to Neovim under WSL.
+    local pid = detect(vim.fn.jobpid(job), 5)
+    if
+        not pid
+        and vim.fn.confirm(
+                'Cannot verify Codex. Is Codex running in this terminal?\nDetach with ;cx before returning to the shell.',
+                '&Cancel\n&Attach',
+                1
+            )
+            ~= 2
+    then
+        return
+    end
+    target = { buf = vim.api.nvim_get_current_buf(), job = job, pid = pid, manual = not pid }
     vim.notify('Codex terminal selected')
 end
 
-function M.toggle()
+function M.toggle(last)
     if valid() then
         local win = vim.fn.bufwinid(target.buf)
         if win ~= -1 then
             return vim.api.nvim_win_hide(win)
         end
-        return vim.cmd('botright vertical sbuffer ' .. target.buf)
+        vim.cmd('botright vertical sbuffer ' .. target.buf)
+        return vim.cmd.startinsert()
     end
     if vim.fn.executable('codex') == 0 then
         return vim.notify('Codex CLI is missing', vim.log.levels.ERROR)
     end
     local cwd = vim.fs.root(0, '.git') or vim.fn.getcwd()
     vim.cmd('botright vnew')
-    local job = vim.fn.jobstart({ 'codex' }, { term = true, cwd = cwd })
+    local cmd = { 'codex', 'resume' }
+    if last then
+        table.insert(cmd, '--last')
+    end
+    local job = vim.fn.jobstart(cmd, { term = true, cwd = cwd })
     if job > 0 then
         vim.bo.bufhidden = 'hide'
         target = { buf = vim.api.nvim_get_current_buf(), job = job }
+        vim.cmd.startinsert()
     end
 end
 
 local function send(data)
     if not valid() then
         return vim.notify('Open Codex with ;cc or select its terminal with ;ca', vim.log.levels.WARN)
+    end
+    if target.manual and vim.fn.bufwinid(target.buf) == -1 then
+        return vim.notify('Show the manually selected terminal with ;cc first', vim.log.levels.WARN)
     end
     vim.api.nvim_chan_send(target.job, data)
 end
@@ -95,7 +125,14 @@ function M.setup()
         vim.keymap.set(mode or 'n', '<leader>c' .. key, fn, { desc = 'Codex: ' .. desc })
     end
     map('a', M.attach, 'Select this terminal')
-    map('c', M.toggle, 'Toggle terminal')
+    map('x', function()
+        target = nil
+        vim.notify('Codex terminal detached')
+    end, 'Detach terminal')
+    map('c', M.toggle, 'Toggle terminal or pick a session')
+    map('L', function()
+        M.toggle(true)
+    end, 'Toggle terminal or resume last session')
     map('n', function()
         vim.cmd.enew()
         vim.bo.buftype = 'nofile'
