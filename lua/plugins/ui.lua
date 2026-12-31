@@ -23,6 +23,7 @@ return {
             local bufferline = require('bufferline')
             bufferline.setup({
                 options = {
+                    numbers = 'ordinal',
                     separator_style = 'slant',
                     show_close_icon = false,
                     show_buffer_icons = false,
@@ -30,18 +31,19 @@ return {
                     enforce_regular_tabs = true,
                 },
             })
-            vim.keymap.set('n', '<leader>j', function()
-                require('bufferline').cycle(1)
-            end, { silent = true, noremap = true })
-            vim.keymap.set('n', '<leader>k', function()
-                require('bufferline').cycle(-1)
-            end, { silent = true, noremap = true })
-            vim.keymap.set(
-                'n',
-                '<leader>b',
-                require('bufferline.commands').pick,
-                { silent = true, noremap = true }
-            )
+            for index = 1, 9 do
+                vim.keymap.set('n', '<leader>' .. index, function()
+                    -- Use the full order even when the tabline is clipped. An absent
+                    -- slot should do nothing instead of jumping to the last buffer.
+                    local item = bufferline.get_elements().elements[index]
+                    if item then
+                        vim.api.nvim_set_current_buf(item.id)
+                    end
+                end, { desc = 'Buffer ' .. index })
+            end
+            vim.keymap.set('n', '<leader>b', function()
+                Snacks.picker.buffers()
+            end, { desc = 'Find buffer' })
         end,
     },
     {

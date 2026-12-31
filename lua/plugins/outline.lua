@@ -26,7 +26,6 @@ return {
             { '<space>w', '<cmd>Trouble diagnostics toggle filter.buf=0<cr>', desc = 'Buffer diagnostics' },
             { '<space>l', '<cmd>Trouble lsp toggle<cr>', desc = 'LSP results' },
             { '<space>o', outline('toggle'), desc = 'Toggle outline' },
-            { '<space>O', outline('picker'), desc = 'Find symbol' },
             { '[o', outline('prev'), desc = 'Previous symbol' },
             { ']o', outline('next'), desc = 'Next symbol' },
         },

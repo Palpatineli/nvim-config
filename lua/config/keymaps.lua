@@ -14,6 +14,8 @@ vim.keymap.set('n', 'qq', function()
 end, {})
 ---- replace word under cursor
 vim.keymap.set('n', '<leader>e', [[:%s/\<<C-r><C-w>\>//<Left>]], { silent = true })
+vim.keymap.set('n', '<leader>f', '<cmd>Format<cr>', { desc = 'Format buffer' })
+vim.keymap.set('x', '<leader>f', ':Format<cr>', { desc = 'Format selected lines' })
 ---- Insert date time
 vim.cmd([[iab <expr> dts strftime("%F %T")]])
 
@@ -22,8 +24,6 @@ for key, motion in pairs({ gh = '0', gl = '$', ge = 'G', x = 'V' }) do
     vim.keymap.set({ 'n', 'x' }, key, motion, { silent = true })
 end
 vim.keymap.set('n', 'd', 'x', { silent = true })
-vim.keymap.set('n', '<space>y', '"+y', {})
-vim.keymap.set('n', '<space>p', '"+p', {})
 vim.keymap.set('n', 'U', '<c-r>', {})
 
 if vim.treesitter.select then

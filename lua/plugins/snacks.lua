@@ -87,20 +87,6 @@ return {
                 mode = { 'n', 'x' },
             },
             {
-                '<space>D',
-                function()
-                    Snacks.picker.diagnostics()
-                end,
-                desc = 'Diagnostics',
-            },
-            {
-                '<space>d',
-                function()
-                    Snacks.picker.diagnostics_buffer()
-                end,
-                desc = 'Buffer Diagnostics',
-            },
-            {
                 'gd',
                 function()
                     Snacks.picker.lsp_definitions()

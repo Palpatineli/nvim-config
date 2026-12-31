@@ -1,5 +1,9 @@
 # Neovim
 
+[Gallium36 shortcut sheet](cheat-sheet.html) · Print in landscape or practice on screen.
+
+Use `Alt+1…9` for GlazeWM workspaces, `Ctrl+1…9` for Terminal tabs and `;1…9` for Bufferline positions. Use `;b` to search all listed buffers by name.
+
 Tested with Neovim 0.13 development builds on WSL. The leader is `;`.
 Link the repository as your Neovim config or link `init.lua`, `lua/`, `after/` and
 `snippets/` individually. Lazy reads the lockfile next to the real `init.lua`.
@@ -14,7 +18,7 @@ Link the repository as your Neovim config or link `init.lua`, `lua/`, `after/` a
   executable list, local preferences and the optional dedicated Node tools directory.
   For WSL, install the servers on Linux. Windows clipboard integration uses
   clip.exe and pwsh.exe. SSH sessions use OSC52.
-- `:Format` works on a buffer or a selected range. Python uses Ruff for imports
+- `;f` runs `:Format` on a buffer or a selected range. Python uses Ruff for imports
   and formatting, Lua uses StyLua, JSON uses Prettier, JS and TS use prettierd
   or Prettier. Other filetypes can use LSP formatting.
 - To check standalone outlines and filetype mapping cleanup, run
@@ -22,7 +26,7 @@ Link the repository as your Neovim config or link `init.lua`, `lua/`, `after/` a
 
 ## Outline
 
-`Space o` toggles the right sidebar. `Space O` finds a symbol.
+`Space o` toggles the right sidebar.
 `[o` and `]o` move to the previous and next symbols.
 Trouble gets first choice. If no document symbols survive its filter, no server
 supports the request, or the request takes over two seconds, Aerial uses local
@@ -42,8 +46,8 @@ and can miss multiline declarations.
 
 ## Codex
 
-Use `;cc` to pick a session for the current repository or `;cL` to resume the last one.
-With a live session, both keys hide or show the same split. For an existing Neovim terminal,
+Use `;cc` to pick a session for the current repository using the Codex session picker.
+With a live session, `;cc` hides or shows the same split. For an existing Neovim terminal,
 press Ctrl-\\ then Ctrl-n in that terminal and use `;ca` to associate it.
 If PowerShell hides the Codex process, choose **Attach** only while Codex is running.
 Manual attachment requires a visible split. Use `;cx` before exiting Codex since
@@ -52,17 +56,21 @@ per Neovim instance. Return to the editor with Ctrl-h or Ctrl-l.
 
 | Keys | Action |
 | --- | --- |
-| `;cc` / `;cL` | Pick a session / resume the last session, or toggle an existing split |
+| `;cc` | Pick a session or toggle the existing split |
 | `;ca` / `;cx` | Attach / detach the terminal without closing it |
 | `;cn` | Create an unsaved Markdown scratch buffer |
 | `;cb` | Paste the entire buffer, including unsaved edits |
+| `;cl` in Markdown | Paste the current section and its subsections |
+| `2;cl` / `3;cl` | Paste the parent / grandparent section |
 | `;cs` in Visual mode | Paste the selection |
-| `;cl` / `;cf` | Paste the current line or full path |
-| `;c<Enter>` | Send Enter explicitly |
-| `;ct` | Toggle the Codex transcript pager |
-| `;cu` / `;cd` | Send PageUp / PageDown to Codex |
-| Alt-PageUp / Alt-PageDown | Same in Normal and Insert modes if forwarded by the terminal |
-| `;cU` / `;cD` | Scroll the visible Neovim terminal history |
+| `;c<Enter>` in Normal or Visual mode | Submit the current Codex prompt without pasting the selection again |
+| Alt-PageUp / Alt-PageDown | Page through Codex in Normal and Insert modes if forwarded by the terminal |
+
+In Markdown files, ordinary .txt files and prompt scratch buffers, start on a
+heading to include the selected section's heading. Start in body text to omit it.
+Nested headings stay intact. Counts follow the actual heading hierarchy, even
+when levels are skipped. Before the first heading, `;cl` sends the introduction.
+With no headings, it sends the whole document. Blank lines at the edges are trimmed.
 
 Close the transcript pager before pasting. Paste shortcuts use bracketed paste
 and leave the draft in the editor. They do not press Enter. Terminal history
@@ -75,7 +83,7 @@ depends on the application's screen mode. Use the transcript pager if history is
 | `[c` / `]c` | Previous / next hunk, preserving native diff navigation |
 | `;hp` / `;hs` | Preview / toggle staging a hunk or stage selected lines with `;hs` |
 | `;hr` | Discard changes in the current hunk |
-| `;hb` / `;hB` | Show line blame / toggle inline blame |
+| `;hb` | Show line blame |
 | `;hd` / `ih` | Diff against index / select the hunk in Visual or operator mode |
 | `Space g` | LazyGit |
 | `grr` / `gd` / `gi` | References / definition / implementation |

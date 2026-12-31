@@ -28,18 +28,12 @@ function M.run(action)
         local opts = require('trouble.config').get('symbols')
         local visible = require('trouble.filter').filter(items, opts.filter, { opts = opts })
         if #visible > 0 then
-            if action == 'picker' then
-                return Snacks.picker.lsp_symbols()
-            end
             if action == 'toggle' then
                 return trouble.open('symbols')
             end
             return trouble[action]({ mode = 'symbols', jump = true })
         end
         local aerial = require('aerial')
-        if action == 'picker' then
-            return aerial.nav_toggle()
-        end
         if action == 'toggle' then
             return aerial.open({ focus = false })
         end

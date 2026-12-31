@@ -31,7 +31,6 @@ return {
                 map('<leader>hb', function()
                     gs.blame_line({ full = true })
                 end, 'Blame line')
-                map('<leader>hB', gs.toggle_current_line_blame, 'Toggle inline blame')
                 map('<leader>hd', gs.diffthis, 'Diff against index')
                 map('ih', gs.select_hunk, 'Select hunk', { 'o', 'x' })
             end,

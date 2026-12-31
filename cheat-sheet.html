@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallium36 · Shortcut guide</title>
+<style>
+:root { --ink:#172b38; --sub:#445c6c; --teal:#056862; --line:#d6e1e2; --rust:#a4401d; --blue:#314e93; }
+* { box-sizing:border-box }
+body { margin:0; background:#e7edee; color:var(--ink); font:clamp(14px,1.09vw,17px)/1.3 "Segoe UI",Lato,Arial,sans-serif }
+main { max-width:94em; margin:1.4em auto; background:white; padding:1.6em 2.1em; box-shadow:0 4px 26px #15334012 }
+header,nav,.brand,footer { display:flex; align-items:center; gap:.65em }
+header,footer { justify-content:space-between }
+svg { width:3.25em; color:var(--teal) }
+h1,h2,p { margin:0 }
+h1 { font-size:1.85em; letter-spacing:-.04em; line-height:1.05 }
+h1 span { font-weight:400; color:var(--sub); margin-left:.22em }
+button { font:inherit; color:var(--teal); border:1px solid #87afae; border-radius:.4em; background:white; padding:.38em .8em; cursor:pointer; font-weight:600 }
+button:hover,button[aria-pressed=true] { background:var(--teal); color:white }
+nav small { color:var(--sub) }
+kbd,.keys b,code { font-family:Consolas,"DejaVu Sans Mono",monospace; font-weight:600; font-size:.94em; letter-spacing:-.035em; white-space:nowrap }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:2em }
+.band { margin:1em 0 0; background:var(--ink); color:white; padding:.78em 1em; border-radius:.45em }
+.band p { display:flex; align-items:center; justify-content:space-between; gap:.2em }
+.band p+p { border-left:1px solid #ffffff52; padding-left:1.4em }
+.band kbd { color:#8fede1; font-size:1.09em }
+.column { --accent:var(--teal) }
+.column:nth-child(2) { --accent:var(--blue) }
+.column:nth-child(3) { --accent:var(--rust) }
+h2 { color:var(--accent); font-size:1.13em; letter-spacing:-.015em; border-bottom:2px solid; padding-bottom:.2em; margin:.88em 0 .24em }
+.row { display:flex; align-items:baseline; justify-content:space-between; gap:.32em; padding:.155em 0; border-bottom:1px solid #e7eeee }
+.row kbd { color:var(--accent); padding-left:.15em; order:2 }
+.note { color:var(--sub); font-size:.925em; margin:.36em 0 .1em; line-height:1.3 }
+.keys { display:grid; grid-template-columns:repeat(5,1fr) .35fr repeat(5,1fr); gap:.25em; margin:.5em 0 .3em }
+.keys b { text-align:center; border:1px solid #96bdb8; background:#eaf7f5; border-radius:.25em; padding:.16em 0; color:var(--teal) }
+.keys b:nth-child(6) { grid-column:7 }
+.keys b:after { content:attr(data-n); display:block; color:var(--ink); font-size:.85em; font-weight:400 }
+footer { color:var(--sub); border-top:1px solid #9bb0b9; margin-top:1.05em; padding-top:.65em; font-size:.9em }
+footer strong { color:var(--ink) }
+[hidden] { display:none }
+@media screen {
+ .practice .row,.practice .band p { cursor:pointer }
+ .practice [role=button]:hover { background:#eaf3f340 }
+ .practice [aria-expanded=false] kbd { color:transparent; background:#e4eaef; border-radius:4px; user-select:none }
+ .practice [aria-expanded=false]:focus-visible kbd { outline:2px solid var(--blue) }
+}
+@media screen and (max-width:1100px) {
+ main { margin:0; padding:1.1em }
+ .grid { column-gap:1.25em }
+ .band p { flex-direction:column }
+ nav small { max-width:12em }
+}
+@media screen and (max-width:920px) {
+ .columns { grid-template-columns:1fr 1fr }
+ .column:last-child { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; column-gap:1.25em }
+ header,footer,nav { flex-wrap:wrap }
+}
+@media screen and (max-width:620px) {
+ .columns,.column:last-child { display:block }
+ .band { grid-template-columns:1fr; row-gap:.5em }
+ .band p,.band p+p { padding:0; border:0; flex-direction:row }
+ h1 { font-size:1.55em }
+ nav small { max-width:none; width:100% }
+}
+@page { size:landscape; margin:8mm }
+@media print {
+ body { background:white; font-size:12.6px; line-height:1.21; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+ main { padding:0; margin:0; box-shadow:none; max-width:none }
+ nav { display:none }
+ header:after { content:"WINDOWS  /  TERMINAL  /  NEOVIM"; font-size:.82em; font-weight:700; letter-spacing:.13em; color:var(--sub) }
+ .grid { column-gap:1.65em }
+ .band { margin-top:.65em; padding:.65em .8em; background:#edf6f5; border:1px solid #9cbeba; color:var(--ink) }
+ .band p+p { border-color:#9cbeba }
+ .band kbd { color:var(--teal) }
+ h2 { margin-top:.65em }
+ .row { padding:.12em 0 }
+ footer { margin-top:.72em }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 54 32" fill="currentColor" aria-hidden="true">
+      <path id="half" d="M0 3h6v6H0zM9 1h6v6H9zM18 3h6v6h-6zM0 12h6v6H0zM9 10h6v6H9zM18 12h6v6h-6zM9 20l15 3-1 6-15-3z"/>
+      <use href="#half" transform="translate(54 0) scale(-1 1)"/>
+    </svg>
+    <h1>Gallium36 <span>Shortcut guide</span></h1>
+  </div>
+  <nav hidden>
+    <small id="hint" aria-live="polite">Hide the keys to test your recall.</small>
+    <button id="practice" aria-pressed="false">Practice</button>
+    <button id="print">Print</button>
+  </nav>
+</header>
+<div class="grid band">
+  <p><strong>Workspace</strong><kbd>Alt + 1–9</kbd></p>
+  <p><strong>Terminal tab</strong><kbd>Ctrl + 1–9</kbd></p>
+  <p><strong>Neovim buffer</strong><kbd>;1–9</kbd></p>
+</div>
+<div class="grid columns">
+<div class="column">
+<section>
+<h2>GlazeWM</h2>
+<p class="row">Focus ← ↓ ↑ → <kbd>Alt + h j k l</kbd></p>
+<p class="row">Toggle tiling direction <kbd>Alt + V</kbd></p>
+<p class="row">Fullscreen / minimize <kbd>Alt + M / ⇧M</kbd></p>
+<p class="row">Toggle floating <kbd>Alt + ⇧ + Space</kbd></p>
+<p class="row">Close window <kbd>Alt + ⇧ + Q</kbd></p>
+<p class="row">Reload config <kbd>Alt + ⇧ + R</kbd></p>
+</section>
+<section>
+<h2>Move &amp; resize</h2>
+<p class="row">Move once <kbd>Alt + W</kbd></p>
+<p class="note">Release Alt. Tap a top-row letter to move the window and follow it. Number layer stays off.</p>
+<div class="keys" aria-label="Workspace destinations">
+<b data-n="1">B</b><b data-n="2">L</b><b data-n="3">D</b><b data-n="4">C</b><b data-n="5">V</b><b data-n="6">J</b><b data-n="7">F</b><b data-n="8">O</b><b data-n="9">U</b><b data-n="—">,</b>
+</div>
+<p class="row">Or move ← ↑ ↓ → <kbd>N R Q M</kbd></p>
+<p class="row">Resize repeatedly <kbd>Alt + R</kbd></p>
+<p class="row">Narrower / wider <kbd>N / M</kbd></p>
+<p class="row">Taller / shorter <kbd>R / Q</kbd></p>
+<p class="note">Esc cancels either mode. Enter also ends resize.</p>
+</section>
+<section>
+<h2>Windows &amp; Terminal Preview</h2>
+<p class="row">Open Flow Launcher <kbd>Alt + Space</kbd></p>
+<p class="note">Search WT PowerShell, Ubuntu, CMD, Brainmaker or VS18. Press Enter to launch.</p>
+<p class="row">Focus pane <kbd>Alt + arrows</kbd></p>
+<p class="row">Split / close pane <kbd>Alt + ⇧D / Ctrl + ⇧W</kbd></p>
+<p class="row">Copy / paste <kbd>Ctrl + C / Ctrl + ⇧V</kbd></p>
+<p class="row">Find / palette <kbd>Ctrl + ⇧F / ⇧P</kbd></p>
+<p class="row">Explorer / run / lock <kbd>Win + E / R / L</kbd></p>
+<p class="row">Clipboard / tasks <kbd>Win + V / Tab</kbd></p>
+<p class="row">Apps / screenshot <kbd>Alt + Tab / PrtSc</kbd></p>
+</section>
+</div>
+<div class="column">
+<section>
+<h2>Neovim · windows &amp; buffers</h2>
+<p class="row">Focus split ← ↓ ↑ → <kbd>Ctrl + h j k l</kbd></p>
+<p class="row">Split vertical / horizontal <kbd>Ctrl + W → v / s</kbd></p>
+<p class="row">Close split / keep only <kbd>Ctrl + W → q / o</kbd></p>
+<p class="row">Search buffers / close buffer <kbd>;b / qq</kbd></p>
+</section>
+<section>
+<h2>Find &amp; inspect</h2>
+<p class="row">Find project file <kbd>Space f</kbd></p>
+<p class="row">Search project / word <kbd>Space a / A</kbd></p>
+<p class="row">Toggle outline <kbd>Space o</kbd></p>
+<p class="row">Diagnostics · project / file <kbd>Space x / w</kbd></p>
+<p class="row">LSP results / rename <kbd>Space l / r</kbd></p>
+<p class="row">Code actions <kbd>Space ca</kbd></p>
+<p class="row">Definition / implementation <kbd>gd / gi</kbd></p>
+<p class="row">References / hover <kbd>grr / K</kbd></p>
+<p class="row">Previous / next diagnostic <kbd>[d / ]d</kbd></p>
+<p class="row">Previous / next symbol <kbd>[o / ]o</kbd></p>
+</section>
+<section>
+<h2>Editing &amp; selection</h2>
+<p class="row">Line start / end <kbd>gh / gl</kbd></p>
+<p class="row">File start / end <kbd>gg / ge</kbd></p>
+<p class="row">Select line / delete character <kbd>x / d</kbd></p>
+<p class="row">Yank / paste / redo <kbd>y / p / U</kbd></p>
+<p class="row">Flash jump / syntax <kbd>s / S</kbd></p>
+<p class="row">Replace word / format <kbd>;e / ;f</kbd></p>
+<p class="row">Select syntax node <kbd>;tn</kbd></p>
+<p class="row">Expand / shrink / extend <kbd>;tk / ;tj / ;tl</kbd></p>
+<p class="note">Use Visual mode for selection changes. Format works on a selection or the whole file.</p>
+</section>
+</div>
+<div class="column">
+<section>
+<h2>Codex · compose &amp; send</h2>
+<p class="row">Pick session / toggle split <kbd>;cc</kbd></p>
+<p class="row">Attach / detach terminal <kbd>;ca / ;cx</kbd></p>
+<p class="row">New Markdown draft <kbd>;cn</kbd></p>
+<p class="row">Paste buffer / selection <kbd>;cb / ;cs</kbd></p>
+<p class="row">Paste Markdown section <kbd>;cl</kbd></p>
+<p class="row">Parent / grandparent <kbd>2;cl / 3;cl</kbd></p>
+<p class="row">Submit prompt <kbd>;c Enter</kbd></p>
+<p class="row">Page Codex from editor <kbd>Alt + PgUp / PgDn</kbd></p>
+<p class="note">Start on a heading to include it, or in the body to skip it. Nested headings stay. Paste first, then submit in Normal or Visual mode.</p>
+</section>
+<section>
+<h2>Git · LazyGit &amp; hunks</h2>
+<p class="row">Open LazyGit in Neovim <kbd>Space g</kbd></p>
+<p class="row">Previous / next hunk <kbd>[c / ]c</kbd></p>
+<p class="row">Preview / toggle staging <kbd>;hp / ;hs</kbd></p>
+<p class="row">Blame line / diff index <kbd>;hb / ;hd</kbd></p>
+<p class="row">Select hunk <kbd>ih</kbd></p>
+<p class="row">Discard hunk changes <kbd>;hr</kbd></p>
+</section>
+<section>
+<h2>File tools &amp; REPL</h2>
+<p class="row">Explorer / Zen <kbd>F2 / F3</kbd></p>
+<p class="row">Filetype navigation <kbd>F4</kbd></p>
+<p class="row">Primary / extra actions <kbd>F5 / F6 / F7</kbd></p>
+<p class="row">Send block or selection <kbd>; Space</kbd></p>
+<p class="row">Markdown references <kbd>;z</kbd></p>
+<p class="note">Hold Tab for NUM or Enter for FN. Both layers give arrows on N R Q M.</p>
+</section>
+</div>
+</div>
+<footer>
+<span><strong>Reading the keys</strong> &nbsp; + hold together &nbsp; · &nbsp; → then &nbsp; · &nbsp; / alternatives &nbsp; · &nbsp; ⇧ Shift</span>
+<span><strong>Home-row holds</strong> &nbsp; R / E Alt &nbsp; · &nbsp; T / A Ctrl &nbsp; · &nbsp; S / H Shift</span>
+</footer>
+</main>
+<script>
+const practice = document.getElementById('practice');
+const hint = document.getElementById('hint');
+const rows = document.querySelectorAll('.row, .band p');
+document.querySelector('nav').hidden = false;
+document.getElementById('print').onclick = () => window.print();
+function reveal(row, visible) {
+  row.setAttribute('aria-expanded', String(visible));
+  row.querySelector('kbd').setAttribute('aria-hidden', String(!visible));
+}
+practice.onclick = () => {
+  const active = document.body.classList.toggle('practice');
+  practice.setAttribute('aria-pressed', String(active));
+  practice.textContent = active ? 'Show all' : 'Practice';
+  hint.textContent = active ? 'Click a row or press Enter to reveal its keys.' : 'Hide the keys to test your recall.';
+  for (const row of rows) {
+    if (active) {
+      row.tabIndex = 0;
+      row.setAttribute('role', 'button');
+      reveal(row, false);
+    } else {
+      for (const attribute of ['tabindex','role','aria-expanded']) row.removeAttribute(attribute);
+      row.querySelector('kbd').removeAttribute('aria-hidden');
+    }
+  }
+};
+for (const row of rows) {
+  row.onclick = () => {
+    if (row.hasAttribute('aria-expanded')) reveal(row, row.getAttribute('aria-expanded') === 'false');
+  };
+  row.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      row.click();
+    }
+  };
+}
+</script>
+</body>
+</html>

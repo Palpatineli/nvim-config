@@ -1,4 +1,5 @@
 local map = require('util.ftmap')
+map('n', '<leader>cl', require('util.codex').paste_section, { desc = 'Codex: paste Markdown section' })
 vim.wo.spell = true
 map('n', '<F5>', '<cmd>lua vim.ui.open(vim.api.nvim_buf_get_name(0))<cr>')
 map('n', '<F6>', ':!cat % | pulldown-cmark -TSFLP > %<.html<cr>')
